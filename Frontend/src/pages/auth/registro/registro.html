@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Store</title>
+    <link rel="stylesheet" href="registro.css">
+</head>
+<body>
+    <div class="container">
+        <form class="form-registro" id="form-registro">
+            <h1>FOOD STORE</h1>
+            <h2>Registrar cuenta</h2>
+
+            <label for="email">Email:</label> 
+            <input type="email" name="email" id="email" placeholder="EmailEjemplo@gmail.com" required>
+
+            <label for="nombre">Nombre:</label>
+            <input type="text" name="nombre" id="nombre" placeholder="Minimo 8 caracteres" required>
+
+            <label for="apellido">Apellido:</label>
+            <input type="text" name="apellido" id="apellido" placeholder="Minimo 8 caracteres" required>
+            
+            <label for="celular">Celular:</label>
+            <input type="text" name="celular" id="celular" placeholder="Minimo 8 caracteres" required>
+
+            <label for="contraseña">Contraseña:</label>
+            <input type="password" name="contraseña" id="contraseña" placeholder="Minimo 8 caracteres" required>
+
+            <button type="submit">REGISTRARSE</button>
+
+            <p class="registro">
+                ¿Ya tenes cuenta? <a href="../login/login.html">Ingresa aca</a>
+            </p>
+        </form>
+    </div>
+    <script type="module" src="../../../main.ts"></script>
+    <script type="module" src="registro.ts"></script>
+</body>
+
+    
+
+
+</html>

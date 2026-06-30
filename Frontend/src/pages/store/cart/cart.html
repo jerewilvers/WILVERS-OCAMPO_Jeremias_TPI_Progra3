@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <h1>Mi carrito</h1>
+        <nav>
+            <a href="../home/home.html">Tienda</a>
+        </nav>
+
+    </header>
+
+    <main class="main">
+        <section class="cart" id="cart">
+            <div class="cartHeader" id="cartHeader">
+                <h3>Tu Carrito</h3>
+                <h3 id="total">Total: carrito vacio!</h3>
+
+            </div>
+
+            <div class="cartList" id="cartList">
+
+
+
+            </div>
+            <div class="cartFooter"><button class="botonComprar" id="botonComprar">Comprar!</button></div>
+        </section>
+
+
+        <div class="overlay" id="overlay">
+        <div class="overlayPedido">
+
+            <h2>Finalizar compra</h2>
+
+            <form id="formPedido">
+
+                <input type="text" name = "nombre" placeholder="Nombre completo" required>
+
+                <input type="text" name = "direccion" placeholder="Dirección" required>
+
+                <input type="tel" name = "telefono" placeholder="Teléfono" required>
+
+                <select id="formaPago" class="formaPago">
+                    <option value="default">Seleccionar metodo de pago</option>
+                    <option value="TRANSFERENCIA">Transferencia</option>
+                    <option value="EFECTIVO">Efectivo</option>
+                    <option value="TARJETA">Tarjeta</option>
+                    
+                </select>
+
+
+                <div class="accionesModal">
+                    <button type="submit">Confirmar</button>
+                    <button type="button" id="btnCancelar">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    </main>
+
+    
+
+    <footer>
+
+    </footer>
+
+    <script type="module" src="cart.ts"></script>
+</body>
+
+</html>

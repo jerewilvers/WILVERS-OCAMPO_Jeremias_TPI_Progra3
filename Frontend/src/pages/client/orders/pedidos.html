@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos</title>
+    <link rel="stylesheet" href="pedidos.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Mi Carrito</h1>
+        <nav>
+            <a href="../../store/home/home.html">Inicio</a>
+
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="pedidosPanel">
+
+            <div class="pedidosHeader">
+                <h3>Mis pedidos</h3>
+                <span id="cantidadPedidos"></span>
+            </div>
+
+
+
+        </div>
+
+        <div class="overlay" id="overlay">
+            <div class="modalDetalle">
+
+                <div class="modalTop">
+                    <h2 id="modalNumero">Pedido #00423</h2>
+                    <button class="btnCerrarModal" id="btnCerrar">✕</button>
+                </div>
+                <p class="modalFecha" id="modalFecha">14 jun 2025 — 20:35 hs</p>
+                <span class="badge terminado" id="modalBadge">✓ Terminado</span>
+
+                <hr class="modalDivider">
+
+                <div class="modalInfoGrid">
+                    <div class="modalInfoItem">
+                        <div class="label">Nombre</div>
+                        <div class="value" id="modalNombre">Juan García</div>
+                    </div>
+                    <div class="modalInfoItem">
+                        <div class="label">Teléfono</div>
+                        <div class="value" id="modalTelefono">11 2345-6789</div>
+                    </div>
+                    <div class="modalInfoItem full">
+                        <div class="label">Dirección</div>
+                        <div class="value" id="modalDireccion">Av. Rivadavia 1234, CABA</div>
+                    </div>
+                    <div class="modalInfoItem">
+                        <div class="label">Pago</div>
+                        <div class="value" id="modalPago">Tarjeta crédito</div>
+                    </div>
+                </div>
+
+                <hr class="modalDivider">
+
+                <div id="modalItems">
+                    <div class="modalItem">
+                        <div>
+                            <div class="modalItemNombre">Nombre del producto</div>
+                            <div class="modalItemCant">x1</div>
+                        </div>
+                        <span class="modalItemPrecio">$0.000</span>
+                    </div>
+                </div>
+
+                <hr class="modalDivider">
+
+                <div class="modalTotalRow">
+                    <span>Total</span>
+                    <span id="modalTotal">$2.450</span>
+                </div>
+
+                <div class="modalFooter">
+                    <button class="btnModalSecundario" id="btnCerrar2">Cerrar</button>
+                    
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="pedidos.ts"></script>
+</body>
+
+</html>

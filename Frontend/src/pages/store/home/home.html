@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Food Store</h1>
+        <nav>
+            <a href="../../client/orders/pedidos.html">Mis pedidos</a>
+            <a href="../cart/cart.html">Carrito</a>
+            <a href="#" id="btnLogout">Cerrar sesion</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="detalleProducto" id="detalleProducto">
+
+        </div>
+        <aside class="categorias" id="categorias">
+
+        </aside>
+
+        <div class="contenedor" id="contenedor">
+
+            <div class="filtro">
+                <form id="form-buscar">
+                    <input type="text" id="productoInput" name="producto" placeholder="Buscar producto">
+                    <button type="submit" id="botonBuscar">Buscar</button>
+                </form>
+
+                <select id="ordenar">
+                    <option value="default">Ordenar por:</option>
+                    <option value="az">A - Z</option>
+                    <option value="za">Z - A</option>
+                    <option value="precioAsc">Precio menor a mayor</option>
+                    <option value="precioDesc">Precio mayor a menor</option>
+                </select>
+            </div>
+            <div class="productos" id="productos">
+                <h1 id="tituloCategorias"></h1>
+                <div class="items">
+
+
+                </div>
+            </div>
+        </div>
+
+
+    </main>
+
+    <footer>
+
+
+
+    </footer>
+
+
+    <script type="module" src="home.ts"></script>
+</body>
+
+</html>

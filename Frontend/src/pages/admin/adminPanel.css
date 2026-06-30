@@ -1,0 +1,865 @@
+:root {
+    --color-primario: #ff6347;
+    --color-fondo: #f0f0f0;
+    --color-texto: #333;
+    --color-blanco: #fff;
+    --color-borde: #ddd;
+    --color-focus: #ff4500;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo);
+}
+
+.header {
+    background-color: var(--color-blanco);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header * {
+    text-decoration: none;
+    color: var(--color-primario);
+}
+
+.header h1 {
+    margin-left: 40px;
+}
+
+.header nav {
+    display: flex;
+    gap: 30px;
+    margin-right: 40px;
+}
+
+.header nav a {
+    text-decoration: none;
+    color: var(--color-primario);
+
+    padding: 6px 10px;
+    border-radius: 6px;
+
+    transition: background-color 0.2s ease;
+}
+
+.header nav a:hover {
+    background-color: rgba(255, 99, 71, 0.1);
+}
+
+.main {
+    display: flex;
+    min-height: 80vh;
+}
+
+.sideBar {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 30px;
+
+
+    background-color: var(--color-blanco);
+
+    padding: 20px;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.sideBar button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+
+
+    background-color: transparent;
+    color: var(--color-texto);
+
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.sideBar button:hover {
+    background-color: var(--color-primario);
+    color: white;
+    transform: translateX(5px);
+}
+
+.sideBar button.activo {
+    background-color: rgba(255, 99, 71, 0.12);
+    color: var(--color-primario);
+    font-weight: bold;
+}
+
+
+
+
+.contenedor {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+
+
+/* paginas */
+
+.page {
+    display: none;
+}
+
+.page.activo {
+    display: block;
+}
+
+.page>h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+    color: var(--color-texto);
+}
+
+/* dashboard */
+
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.tarjetas .tarjeta {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    min-width: 180px;
+}
+
+.tarjetas .tarjeta h2 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: #aaa;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tarjetas .tarjeta span {
+    font-size: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+.resumen {
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resumen h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--color-texto);
+}
+
+.resumen span:first-of-type {
+    font-size: 12px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.resumen span {
+    font-size: 14px;
+    color: var(--color-texto);
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.tarjeta button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+
+    background-color: transparent;
+    color: var(--color-texto);
+
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.tarjeta button:hover {
+    background-color: var(--color-primario);
+    color: white;
+    transform: scale(1.05);
+}
+
+/*Categorias*/
+
+
+
+.tablaCategorias {
+    width: 100%;
+    
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    
+}
+
+.tablaCategorias th{
+    padding: 12px;
+    color: var(--color-blanco);
+    text-align: left;
+    background-color: var(--color-primario);
+}
+.tablaCategorias td {
+    padding: 12px;
+    
+    text-align: left;
+    background-color: var(--color-blanco);
+}
+
+.tablaCategorias img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/*productos*/
+
+
+.tablaProductos {
+    width: 100%;
+    
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    
+}
+
+.tablaProductos th{
+    padding: 12px;
+    color: var(--color-blanco);
+    text-align: left;
+    background-color: var(--color-primario);
+}
+.tablaProductos td {
+    padding: 12px;
+    
+    text-align: left;
+    background-color: var(--color-blanco);
+}
+
+.tablaProductos img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.estado {
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 999px;
+
+    background-color: #e7f7ee;
+    color: #1e8e3e;
+    margin-bottom: 10px;
+}
+
+/*pedidops*/
+
+
+.pedidosPanel {
+    width: 80%;
+    max-width: 1000px;
+
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    padding: 25px;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.pedidosHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.pedidosHeader h3 {
+    margin: 0;
+}
+
+.pedidosHeader span {
+    font-size: 14px;
+    color: #888;
+}
+
+
+
+
+
+.pedido {
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.pedidoCabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 18px;
+    background-color: #fafafa;
+
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.pedidoMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pedidoNumero {
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--color-texto);
+}
+
+.pedidoFecha {
+    font-size: 12px;
+    color: #888;
+}
+
+.badge {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.badge.entregado {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge.pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.badge.preparando {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+.badge.cancelado {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+
+
+
+.pedidoItems {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 14px 18px;
+}
+
+.pedidoItem {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pedidoItem img {
+    width: 70px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.pedidoItemInfo {
+    flex: 1;
+}
+
+.pedidoItemInfo h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.pedidoItemInfo p {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+.pedidoItemPrecio {
+    color: var(--color-primario);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+.pedidoPie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 18px;
+    border-top: 1px solid var(--color-borde);
+}
+
+.pedidoTotal {
+    font-size: 14px;
+    color: #555;
+}
+
+.pedidoTotal span {
+    color: var(--color-primario);
+    font-weight: bold;
+}
+
+.btnDetalle {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+
+    background-color: var(--color-primario);
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s ease;
+}
+
+.btnDetalle:hover {
+    transform: scale(1.05);
+}
+
+.btnDetalle:active {
+    transform: scale(0.95);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+    padding: 16px;
+}
+
+.overlay.visible {
+    display: flex;
+}
+
+
+
+.modalDetalle {
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+
+    width: 100%;
+    max-width: 420px;
+
+    padding: 24px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modalTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.modalTop h2 {
+    font-size: 17px;
+    color: var(--color-texto);
+    margin: 0;
+}
+
+.btnCerrarModal {
+    border: none;
+    background: none;
+    font-size: 18px;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.btnCerrarModal:hover {
+    color: #555;
+}
+
+.modalFecha {
+    font-size: 12px;
+    color: #aaa;
+    margin: 0 0 14px;
+}
+
+.modalDivider {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 16px 0;
+}
+
+
+
+
+.modalInfoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.modalInfoItem .label {
+    font-size: 11px;
+    color: #aaa;
+    margin-bottom: 3px;
+}
+
+.modalInfoItem .value {
+    font-size: 13px;
+    color: var(--color-texto);
+    font-weight: bold;
+}
+
+.modalInfoItem.full {
+    grid-column: span 2;
+}
+
+
+
+
+.modalItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.modalItemNombre {
+    font-size: 13px;
+    color: var(--color-texto);
+}
+
+.modalItemCant {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 2px;
+}
+
+.modalItemPrecio {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-primario);
+    flex-shrink: 0;
+}
+
+
+
+.modalTotalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modalTotalRow span:first-child {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+.modalTotalRow span:last-child {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+
+
+#cambiarEstado {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+
+    min-width: 200px;
+    transition: all 0.2s ease;
+}
+
+#cambiarEstado:focus {
+    border-color: var(--color-primario);
+    outline: none;
+}
+
+
+#filtrarEstado {
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+
+    min-width: 200px;
+    transition: all 0.2s ease;
+}
+
+#filtrarEstado:focus {
+    border-color: var(--color-primario);
+    outline: none;
+}
+
+.modalFooter {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btnModalSecundario {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background-color: var(--color-blanco);
+    color: #555;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btnModalSecundario:hover {
+    background-color: #f5f5f5;
+}
+
+/* Header de cada sección con botón crear */
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.pageHeader h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--color-texto);
+}
+
+.btnCrear {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primario);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btnCrear:hover {
+    opacity: 0.85;
+    transform: scale(1.03);
+}
+
+/* Botones de acción en las filas de tabla */
+.tdAcciones {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btnEditar {
+    padding: 6px 14px;
+    border: 1px solid var(--color-primario);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--color-primario);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btnEditar:hover {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.btnEliminarFila {
+    padding: 6px 14px;
+    border: 1px solid #dc3545;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #dc3545;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btnEliminarFila:hover {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Modal CRUD */
+.modalCRUD {
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.formCRUD {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.formCRUD label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    margin-top: 8px;
+}
+
+.formCRUD input[type="text"],
+.formCRUD input[type="number"],
+.formCRUD select {
+    padding: 10px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+    width: 100%;
+}
+
+.formCRUD input:focus,
+.formCRUD select:focus {
+    border-color: var(--color-primario);
+    outline: none;
+}
+
+.labelCheckbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.labelCheckbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--color-primario);
+}
+
+.accionesModal {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btnConfirmar {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primario);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btnConfirmar:hover {
+    opacity: 0.85;
+}
+
+.badge.confirmado {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+.badge.terminado {
+    background-color: #d4edda;
+    color: #155724;
+}

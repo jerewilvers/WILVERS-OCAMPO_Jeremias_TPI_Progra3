@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Store</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <form class="login-form" id="login-form">
+            <h1>FOOD STORE</h1>
+            <h2>Iniciar Sesion</h2>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" placeholder="EmailEjemplo@gmail.com" required>
+
+            <label for="contraseña">Contraseña:</label>
+            <input type="password" name="contraseña" id="contraseña" placeholder="Minimo 8 caracteres" required>
+
+            <button type="submit">INGRESAR</button>
+
+            <p class="registro">
+                ¿No tenes cuenta? <a href="../register/registro.html">Registrate aca</a>
+            </p>
+        </form>
+    </div>
+    <script type="module" src="../../../main.ts"></script>
+    <script type="module" src="login.ts"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+export type rol = "ADMIN" | "USUARIO";

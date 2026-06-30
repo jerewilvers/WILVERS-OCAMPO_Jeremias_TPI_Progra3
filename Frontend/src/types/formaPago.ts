@@ -1,0 +1,1 @@
+export type formaPago = | "TARJETA" | "EFECTIVO" | "TRANSFERENCIA";

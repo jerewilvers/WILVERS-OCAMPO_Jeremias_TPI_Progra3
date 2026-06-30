@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Food Store</title>
+    <link rel="stylesheet" href="adminPanel.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Food Store</h1>
+        <nav>
+            <a href="#" id="btnLogout">Cerrar sesion</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <!-- ── Overlay pedido (detalle) ── -->
+        <div class="overlay" id="overlay">
+            <div class="modalDetalle">
+
+                <div class="modalTop">
+                    <h2 id="modalNumero">Pedido #00423</h2>
+                    <button class="btnCerrarModal" id="btnCerrar">✕</button>
+                </div>
+                <p class="modalFecha" id="modalFecha">14 jun 2025 — 20:35 hs</p>
+                <span class="badge terminado" id="modalBadge">✓ Terminado</span>
+
+                <hr class="modalDivider">
+
+                <div class="modalInfoGrid">
+                    <div class="modalInfoItem">
+                        <div class="label">Nombre</div>
+                        <div class="value" id="modalNombre">Juan García</div>
+                    </div>
+                    <div class="modalInfoItem">
+                        <div class="label">Teléfono</div>
+                        <div class="value" id="modalTelefono">11 2345-6789</div>
+                    </div>
+                    <div class="modalInfoItem full">
+                        <div class="label">Dirección</div>
+                        <div class="value" id="modalDireccion">Av. Rivadavia 1234, CABA</div>
+                    </div>
+                    <div class="modalInfoItem">
+                        <div class="label">Pago</div>
+                        <div class="value" id="modalPago">Tarjeta crédito</div>
+                    </div>
+                </div>
+
+                <hr class="modalDivider">
+
+                <div id="modalItems">
+                    <div class="modalItem">
+                        <div>
+                            <div class="modalItemNombre">Nombre del producto</div>
+                            <div class="modalItemCant">x1</div>
+                        </div>
+                        <span class="modalItemPrecio">$0.000</span>
+                    </div>
+                </div>
+
+                <hr class="modalDivider">
+
+                <div class="modalTotalRow">
+                    <span>Total</span>
+                    <span id="modalTotal">$2.450</span>
+                </div>
+
+                <div class="modalFooter">
+                    <button class="btnModalSecundario" id="btnCerrar2">Cerrar</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── Overlay CRUD (categorías y productos) ── -->
+        <div class="overlay" id="overlayCRUD">
+            <div class="modalCRUD">
+                <!-- Se llena dinámicamente desde adminPanel.ts -->
+            </div>
+        </div>
+
+        <!-- ── Sidebar ── -->
+        <aside class="sideBar" id="sideBar">
+            <h2>Panel de admin</h2>
+            <button>Dashboard</button>
+            <button>Categorias</button>
+            <button>Productos</button>
+            <button>Pedidos</button>
+        </aside>
+
+        <!-- ── Contenido principal ── -->
+        <div class="contenedor" id="contenedor">
+
+            <!-- Dashboard -->
+            <section class="page" id="pageDashboard">
+                <h2>Dashboard</h2>
+
+                <div class="tarjetas">
+                    <div class="tarjeta" id="tarjetaCategorias">
+                        <h2>Categorias</h2>
+                        <span>3 Categorias disponibles</span>
+                        <button>Ver info</button>
+                    </div>
+                    <div class="tarjeta" id="tarjetaProductos">
+                        <h2>Productos</h2>
+                        <span>45 Productos activos</span>
+                        <button>Ver info</button>
+                    </div>
+                    <div class="tarjeta" id="tarjetaUsuarios">
+                        <h2>Usuarios</h2>
+                        <span>12 Usuarios registrados</span>
+                        <button>Ver info</button>
+                    </div>
+                    <div class="tarjeta" id="tarjetaPedidos">
+                        <h2>Pedidos</h2>
+                        <span>20 Pedidos hechos</span>
+                        <button>Ver info</button>
+                    </div>
+                </div>
+
+                <div class="resumen">
+                    <h2>Seleccione una de las tarjetas para ver su resumen!</h2>
+                </div>
+            </section>
+
+            <!-- Categorías -->
+            <section class="page" id="pageCategorias">
+                <div class="pageHeader">
+                    <h2>Gestión de categorías</h2>
+                    <button class="btnCrear" id="btnCrearCategoria">+ Nueva categoría</button>
+                </div>
+                <table class="tablaCategorias">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Descripcion</th>
+                            <th>Cant. productos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="tbodyCat">
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Productos -->
+            <section class="page" id="pageProductos">
+                <div class="pageHeader">
+                    <h2>Gestión de productos</h2>
+                    <button class="btnCrear" id="btnCrearProducto">+ Nuevo producto</button>
+                </div>
+                <table class="tablaProductos">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Descripcion</th>
+                            <th>Precio</th>
+                            <th>Categoria</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="tbodyProd">
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Pedidos -->
+            <section class="page" id="pagePedidos">
+                <h2>Pedidos</h2>
+                <div class="pedidosPanel">
+                    <div class="pedidosHeader">
+                        <h3>Pedidos</h3>
+                        <select id="filtrarEstado">
+                            <option value="default">Filtrar por:</option>
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="CONFIRMADO">Confirmado</option>
+                            <option value="TERMINADO">Terminado</option>
+                            <option value="CANCELADO">Cancelado</option>
+                        </select>
+                        <span id="cantidadPedidos"></span>
+                    </div>
+                    <div class="pedidos"></div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer></footer>
+
+    <script type="module" src="adminPanel.ts"></script>
+</body>
+
+</html>
