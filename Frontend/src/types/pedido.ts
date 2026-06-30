@@ -21,4 +21,4 @@ export type DetallePedido = {
     producto: Product;
 }
 
-export type EstadoPedido = | "PENDIENTE" | "EN_PREPARACION" | "ENTREGADO";
+export type EstadoPedido = | "PENDIENTE" | "CONFIRMADO" | "TERMINADO" | "CANCELADO";
